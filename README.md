@@ -59,6 +59,12 @@ npm run dev
 ```
 Open **http://localhost:5173** in your browser. Vite proxies `/api/*` requests to `http://127.0.0.1:8000`.
 
+### Vercel (ephemeral demo)
+
+Import the repository root as a Vercel project. The root `vercel.json` builds the FastAPI backend and Vite frontend as separate services, routes `/api/*` to the backend, and sends other paths to the frontend. The frontend uses same-origin `/api/...` requests, so no service binding is needed.
+
+On Vercel, the backend defaults its SQLite database and generated files to `/tmp/buildiq`. This supports a demo deployment only: the filesystem is ephemeral and may differ between function instances, so database changes, uploads, reports, and backups are not durable. Use a shared database and persistent object storage before relying on this deployment for production data.
+
 ---
 
 ## Running Automated Tests
